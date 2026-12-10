@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open House &amp; Ecstatic Dance · Temple of Living Eros</title>
 <meta name="description" content="Open to all. Saturday, December 19: Open House 1 to 3 PM, Ecstatic Dance 3 to 5 PM, at the new home of the Temple of Living Eros in Fairview, NC.">
 <meta property="og:title" content="Open House &amp; Ecstatic Dance · Temple of Living Eros">
@@ -15,133 +15,136 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0d1233">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap">
 <style>
-/* VOICE: warm, welcoming, celebratory; the open-door cousin of the Activation Circle invitation.
-   IDEA: the ring of the village around the fire, then the real Temple on its hill, then the ring dancing.
-   COLOUR and TYPE: the same night palette (lapis, gold, ivory); Cormorant and EB Garamond.
-   LAYOUT: full-bleed scene or photo, words low in a glass panel, three pages. */
-:root{
-  --night:#0d1233; --gold:#e0954e; --gold-hi:#f6c27a; --ivory:#f8eedf; --mist:#c0bbd6; --line:rgba(248,238,223,.2);
-  --display:"Cormorant Garamond","EB Garamond",Georgia,"Times New Roman",serif;
-  --body:"EB Garamond",Georgia,"Times New Roman",serif;
-  --top-h:62px; --bot-h:74px; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--night);color:var(--ivory);font-family:var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-[hidden]{display:none!important}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
-.app{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;user-select:none;-webkit-user-select:none}
-#scene{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
-#photo{position:absolute;top:0;left:0;right:0;bottom:0;background:#0d1233;opacity:0;transition:opacity 1s ease;pointer-events:none;overflow:hidden}
+/* LAYER 1: a plain page. Works on any browser. Everything is visible by default.
+   LAYER 2: everything under "html.fancy" only switches on when the script proves this browser can handle it. */
+html{background:#0d1233}
+body{margin:0;background:#0d1233;color:#f8eedf;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5}
+a{color:#f6c27a}
+#wrap{max-width:620px;margin:0 auto;padding:16px 16px 40px}
+.pg{margin:0 0 24px;padding:18px;border:1px solid #7a5a3a;background:#141838;border-radius:14px}
+.pg img{display:block;width:100%;height:auto;border:0;margin:0 0 14px}
+.kicker,.label{color:#e0954e;text-transform:uppercase;letter-spacing:2px;font-size:14px;margin:0 0 6px}
+h1{color:#f6c27a;font-size:44px;line-height:1.05;margin:0 0 14px;font-weight:normal}
+blockquote{margin:0 0 14px;font-style:italic;font-size:20px}
+.cover{text-align:center}
+.cele{list-style:none;margin:6px 0 14px;padding:0}
+.cele li{font-style:italic;font-size:24px;line-height:1.25;margin:0 0 8px}
+.lead{margin:0 0 10px}
+.say{font-style:italic;font-size:24px;color:#f6c27a;margin:0 0 6px}
+.yes{font-style:italic;font-weight:bold;font-size:36px;color:#f6c27a;margin:0}
+.day{font-size:34px;color:#f6c27a;line-height:1.1;margin:0 0 12px}
+.slot{margin:0 0 12px}
+.slot .t{display:block;color:#f6c27a;font-style:italic;font-size:22px}
+.slot b{font-size:22px}
+.slot .d{display:block;color:#c0bbd6}
+.sub{color:#c0bbd6;margin:0 0 12px}
+.btn{display:inline-block;padding:12px 22px;margin:6px 8px 6px 0;border:1px solid #e0954e;border-radius:24px;background:#141838;color:#f8eedf;text-decoration:none;font-family:inherit;font-size:18px;cursor:pointer}
+.btn.gold{background:#f6c27a;color:#1a1405;font-weight:bold}
+.pma{border:1px solid #7a5a3a;padding:10px 12px;margin:12px 0;font-size:16px}
+.plaintext{border-top:1px solid #7a5a3a;margin-top:14px;padding-top:12px;font-size:16px;color:#c0bbd6;word-wrap:break-word}
+.fx,.fancyonly{display:none}
+
+/* ---------- LAYER 2 (only when html has class "fancy") ---------- */
+:root{--gold:#e0954e;--gold-hi:#f6c27a;--ivory:#f8eedf;--mist:#c0bbd6;--line:rgba(248,238,223,.2);--display:"Cormorant Garamond","EB Garamond",Georgia,serif;--top-h:62px;--bot-h:74px}
+html.fancy,html.fancy body{height:100%;overflow:hidden;font-family:"EB Garamond",Georgia,"Times New Roman",serif}
+.fancy .fx,.fancy .fancyonly{display:block}
+.fancy .plaintext,.fancy .pic{display:none}
+.fancy #app{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#scene{position:absolute;top:0;left:0;width:100%;height:100%}
+#photo{position:absolute;top:0;left:0;right:0;bottom:0;background:#0d1233;opacity:0;-webkit-transition:opacity 1s ease;transition:opacity 1s ease;pointer-events:none;overflow:hidden}
 #photo.on{opacity:1}
-#photo .pimg{position:absolute;left:0;right:0;top:0;height:64%;background:url("temple.jpg") 52% 54%/cover no-repeat;transform-origin:50% 30%;animation:drift 26s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
-#photo::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(13,18,51,.55) 0%,rgba(13,18,51,0) 22%)}
+#photo .pimg{position:absolute;left:0;right:0;top:0;height:64%;background:url("temple.jpg") 52% 54%/cover no-repeat;-webkit-animation:drift 26s ease-in-out infinite alternate;animation:drift 26s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+#photo:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(13,18,51,.55) 0%,rgba(13,18,51,0) 22%)}
+@-webkit-keyframes drift{from{-webkit-transform:scale(1)}to{-webkit-transform:scale(1.07)}}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
 .scrim{position:absolute;left:0;right:0;bottom:0;height:56%;pointer-events:none;background:linear-gradient(to bottom,rgba(13,18,51,0) 0%,rgba(11,14,42,.7) 34%,rgba(8,10,30,.93) 100%)}
-.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-
+.gutter{padding-left:16px;padding-right:16px}
 .top{position:absolute;top:0;left:0;right:0;z-index:6;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
 .top-inner{max-width:42rem;margin:0 auto}
-.bars{display:flex;gap:4px}
-.bar{flex:1;height:3px;border-radius:2px;background:rgba(248,238,223,.2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));border-radius:2px;transition:width .5s ease}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;min-height:36px}
-.eyebrow{font-variant-caps:all-small-caps;letter-spacing:.16em;color:var(--gold-hi);font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 1px 8px rgba(8,10,30,.8)}
-.icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(13,18,51,.5);color:var(--mist);transition:color .2s,border-color .2s,background .2s}
+.bars{display:flex}
+.bar{flex:1;height:3px;margin-right:4px;border-radius:2px;background:rgba(248,238,223,.2);overflow:hidden}
+.bar:last-child{margin-right:0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));-webkit-transition:width .5s ease;transition:width .5s ease}
+.topline{display:flex;align-items:center;justify-content:space-between;margin-top:8px;min-height:36px}
+.eyebrow{font-variant:small-caps;letter-spacing:.16em;color:var(--gold-hi);font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(8,10,30,.8)}
+.icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(13,18,51,.5);color:var(--mist);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .icon svg{width:18px;height:18px}
 .icon[aria-pressed="true"]{color:var(--gold-hi);border-color:rgba(224,149,78,.75);background:rgba(36,34,82,.6)}
 .icon .off{display:none}
 .icon[aria-pressed="false"] .on{display:none}
 .icon[aria-pressed="false"] .off{display:block}
 
-.stage{position:absolute;left:0;right:0;z-index:3;top:calc(env(safe-area-inset-top,0px) + var(--top-h));bottom:calc(env(safe-area-inset-bottom,0px) + var(--bot-h));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4px}
-.copy{flex:0 1 auto;width:100%;max-width:35rem;min-width:0;max-height:100%;overflow-y:auto;scrollbar-width:none;text-align:left}
-.copy::-webkit-scrollbar{display:none}
-.leaving{opacity:0!important;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease}
-
-.label{font-variant-caps:all-small-caps;letter-spacing:.18em;color:var(--gold);font-size:1.02rem;margin:0 0 .35em}
-.lead{font-size:clamp(1.08rem,4.2vw,1.3rem);line-height:1.42;margin:0 0 .55em;text-wrap:pretty}
-.lead.say{font-family:var(--display);font-style:italic;font-size:clamp(1.4rem,5.6vw,1.9rem);line-height:1.2;color:var(--gold-hi)}
-.sub{color:var(--mist);font-size:clamp(1rem,3.8vw,1.14rem);line-height:1.45;margin:.7em 0 0;text-wrap:pretty}
-.anim{opacity:0;animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--o,0s)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-.panel{background:linear-gradient(180deg,rgba(12,14,42,.8),rgba(9,10,32,.9));border:1px solid rgba(224,149,78,.28);border-radius:18px;padding:16px 16px 14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.panel.soft{background:linear-gradient(180deg,rgba(12,14,42,.55),rgba(9,10,32,.8));border-color:rgba(224,149,78,.18)}
-
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:rgba(13,18,51,.55);display:inline-flex;align-items:center;gap:9px;font-size:1.06rem;letter-spacing:.03em;text-decoration:none;color:inherit}
-.btn.gold,a.btn.gold{border-color:rgba(224,149,78,.85);color:#1a1405;background:linear-gradient(180deg,var(--gold-hi),var(--gold));font-weight:500}
-.hint{text-align:center;color:var(--mist);font-size:.95rem;margin:12px 0 0}
-
-.cover{text-align:center}
-.kicker{font-variant-caps:all-small-caps;letter-spacing:.24em;color:var(--gold);font-size:1.05rem}
-.cover h1{font-family:var(--display);font-weight:500;font-size:clamp(3.4rem,17vw,6rem);line-height:.95;margin:.05em 0 .24em;color:var(--gold-hi);text-shadow:0 0 42px rgba(224,149,78,.35)}
-.cover blockquote{margin:0 auto;max-width:31rem;font-family:var(--display);font-style:italic;font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.3;color:var(--ivory);text-wrap:pretty}
-.cover .cta{justify-content:center;margin-top:1.1em}
-
-.cele{list-style:none;margin:.1em 0 .7em;padding:0;display:grid;gap:.2em}
-.cele li{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.45rem,6.2vw,2.1rem);line-height:1.15;color:var(--ivory)}
-.cele li::before{content:"\2726";color:var(--gold);font-style:normal;font-size:.6em;margin-right:.6em;vertical-align:.18em}
-.yes{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(2rem,9vw,3.4rem);line-height:1;color:var(--gold-hi);margin:.1em 0 0;text-shadow:0 0 34px rgba(246,194,122,.45)}
-
-.when .day{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,7.4vw,3.2rem);line-height:1;color:var(--gold-hi);text-shadow:0 0 30px rgba(224,149,78,.3)}
-.slot{display:grid;grid-template-columns:max-content 1fr;gap:.2em .8em;margin:.75em 0 0;align-items:baseline}
-.slot .t{white-space:nowrap;font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,5.4vw,1.7rem);color:var(--gold-hi);line-height:1.1}
-.slot .w b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,5.4vw,1.65rem);line-height:1.1}
-.slot .w span{display:block;color:var(--mist);font-size:clamp(.98rem,3.7vw,1.1rem);line-height:1.35;margin-top:.15em}
-.rsvp{display:flex;flex-wrap:wrap;gap:10px;margin-top:.95em}
-.pma{margin-top:.95em;padding:.7em .85em;border-radius:12px;border:1px solid rgba(224,149,78,.35);background:rgba(224,149,78,.07);font-size:clamp(.96rem,3.6vw,1.07rem);line-height:1.4;color:var(--ivory)}
-.pma b{color:var(--gold-hi);font-weight:500}
-.pma a{color:var(--gold-hi)}
-.sign{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--gold-hi);margin:.7em 0 0}
-.sub a{color:var(--gold-hi)}
-
+.fancy #wrap{position:absolute;left:0;right:0;z-index:3;max-width:none;margin:0;padding:0 16px 4px;top:calc(env(safe-area-inset-top,0px) + var(--top-h));bottom:calc(env(safe-area-inset-bottom,0px) + var(--bot-h));display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.fancy .pg{display:none;box-sizing:border-box;width:100%;max-width:35rem;max-height:100%;overflow-y:auto;margin:0;padding:16px 16px 14px;border:1px solid rgba(224,149,78,.28);border-radius:18px;background:linear-gradient(180deg,rgba(12,14,42,.8),rgba(9,10,32,.9));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(0,0,0,.45);scrollbar-width:none}
+.fancy .pg::-webkit-scrollbar{display:none}
+.fancy .pg.cur{display:block}
+.fancy .pg.cover{background:linear-gradient(180deg,rgba(12,14,42,.55),rgba(9,10,32,.8));border-color:rgba(224,149,78,.18)}
+.fancy .kicker,.fancy .label{font-variant:small-caps;text-transform:none;letter-spacing:.2em;font-size:1.05rem}
+.fancy h1{font-family:var(--display);font-weight:500;font-size:clamp(3.4rem,17vw,6rem);line-height:.95;margin:.05em 0 .24em;text-shadow:0 0 42px rgba(224,149,78,.35)}
+.fancy blockquote{margin:0 auto;max-width:31rem;font-family:var(--display);font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.3}
+.fancy .lead{font-size:clamp(1.08rem,4.2vw,1.3rem);line-height:1.42}
+.fancy .say{font-family:var(--display);font-size:clamp(1.4rem,5.6vw,1.9rem);line-height:1.2}
+.fancy .cele li{font-family:var(--display);font-weight:500;font-size:clamp(1.45rem,6.2vw,2.1rem);line-height:1.15}
+.fancy .cele li:before{content:"\2726";color:var(--gold);font-style:normal;font-size:.6em;margin-right:.6em}
+.fancy .yes{font-family:var(--display);font-weight:600;font-size:clamp(2rem,9vw,3.4rem);line-height:1;text-shadow:0 0 34px rgba(246,194,122,.45)}
+.fancy .day{font-family:var(--display);font-size:clamp(1.7rem,7.4vw,3.2rem);text-shadow:0 0 30px rgba(224,149,78,.3)}
+.fancy .slot .t{font-family:var(--display);font-size:clamp(1.3rem,5.4vw,1.7rem)}
+.fancy .slot b{font-family:var(--display);font-size:clamp(1.3rem,5.4vw,1.65rem)}
+.fancy .slot .d,.fancy .sub{font-size:clamp(.98rem,3.8vw,1.12rem);line-height:1.4}
+.fancy .btn{height:46px;padding:0 20px;margin:6px 10px 4px 0;line-height:44px;background:rgba(13,18,51,.55)}
+.fancy .btn.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
+.fancy .pma{background:rgba(224,149,78,.07);border-color:rgba(224,149,78,.35);border-radius:12px;font-size:clamp(.96rem,3.6vw,1.07rem);line-height:1.4}
+.fancy .hint{text-align:center;color:var(--mist);font-size:.95rem;margin:10px 0 0}
+.fancy .cover .fancyonly{text-align:center}
 @media (max-height:760px){
-  .panel{padding:12px 13px 11px}
-  .cover h1{font-size:clamp(2.8rem,14vw,4.2rem)}
-  .cover blockquote{font-size:1.04rem}
-  .cover .hint{display:none}
-  .lead{font-size:1rem;line-height:1.38}
-  .when .day{font-size:1.9rem}
-  .slot{margin-top:.55em}
-  .slot .t,.slot .w b{font-size:1.2rem}
-  .slot .w span{font-size:.92rem}
-  .btn{height:40px;padding:0 16px;font-size:.98rem}
-  .pma{font-size:.9rem;padding:.55em .75em;margin-top:.7em}
-  .sub{font-size:.92rem;margin-top:.5em}
-  .cele li{font-size:1.3rem}
-  .yes{font-size:1.9rem}
+  .fancy .pg{padding:12px 13px 11px}
+  .fancy h1{font-size:clamp(2.8rem,14vw,4.2rem)}
+  .fancy blockquote{font-size:1.04rem}
+  .fancy .hint{display:none}
+  .fancy .lead{font-size:1rem;line-height:1.38}
+  .fancy .day{font-size:1.9rem}
+  .fancy .slot{margin-bottom:8px}
+  .fancy .slot .t,.fancy .slot b{font-size:1.2rem}
+  .fancy .slot .d{font-size:.92rem}
+  .fancy .btn{height:40px;line-height:38px;padding:0 16px;font-size:.98rem}
+  .fancy .pma{font-size:.9rem;padding:7px 10px;margin:8px 0}
+  .fancy .sub{font-size:.92rem;margin-bottom:6px}
+  .fancy .cele li{font-size:1.3rem}
+  .fancy .yes{font-size:1.9rem}
 }
+/* words appear one by one, but only in fancy mode, and a safety net ("ok") shows everything if animation never runs */
+.fancy .pg .anim{opacity:0}
+.fancy .pg.cur .anim{-webkit-animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both;animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both;-webkit-animation-delay:var(--o,0s);animation-delay:var(--o,0s)}
+.fancy .pg.ok .anim{opacity:1}
+@-webkit-keyframes fadeUp{from{opacity:0;-webkit-transform:translateY(10px)}to{opacity:1;-webkit-transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fancy .pg .anim{opacity:1;animation:none}#photo .pimg{animation:none}}
 
 .transport{position:absolute;left:0;right:0;bottom:0;z-index:6;padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
-.transport-inner{display:flex;align-items:center;justify-content:center;gap:14px;max-width:42rem;margin:0 auto}
-.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(13,18,51,.6);display:grid;place-items:center;color:var(--ivory)}
+.transport-inner{display:flex;align-items:center;justify-content:center;max-width:42rem;margin:0 auto}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(13,18,51,.6);color:var(--ivory);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .round svg{width:20px;height:20px}
 .round[disabled]{opacity:.3;cursor:default}
-.count{font-variant-numeric:lining-nums tabular-nums;color:var(--mist);font-size:.95rem;min-width:3.6em;text-align:center}
-.musichint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);translate:-50% 0;z-index:7;background:rgba(13,18,51,.85);border:1px solid rgba(224,149,78,.6);border-radius:16px;padding:6px 14px;font-size:.92rem;color:var(--gold-hi);pointer-events:none;white-space:nowrap}
-@media (min-width:760px){:root{--top-h:70px;--bot-h:82px}.copy{max-width:40rem}}
-@media (prefers-reduced-motion:reduce){.anim{animation:none!important;opacity:1!important;transform:none!important}#photo .pimg{animation:none}}
+.count{color:var(--mist);font-size:.95rem;min-width:3.6em;text-align:center;margin:0 14px}
+.musichint{position:absolute;left:50%;bottom:84px;margin-left:-110px;width:220px;text-align:center;z-index:7;background:rgba(13,18,51,.85);border:1px solid rgba(224,149,78,.6);border-radius:16px;padding:6px 0;font-size:.92rem;color:var(--gold-hi);pointer-events:none}
+[hidden]{display:none!important}
+@media (min-width:760px){:root{--top-h:70px;--bot-h:82px}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div id="photo" role="img" aria-label="The new Temple of Living Eros home on its hill in Fairview, North Carolina"><div class="pimg"></div></div>
-  <div class="scrim"></div>
+<div id="app">
+  <canvas id="scene" class="fx" aria-hidden="true"></canvas>
+  <div id="photo" class="fx" aria-hidden="true"><div class="pimg"></div></div>
+  <div class="scrim fx"></div>
 
-  <header class="top gutter">
+  <header class="top gutter fx">
     <div class="top-inner">
       <div class="bars" id="bars" aria-hidden="true"></div>
       <div class="topline">
         <span class="eyebrow" id="eyebrow"></span>
-        <button class="icon" id="soundBtn" aria-pressed="true" aria-label="Music on or off" title="Music">
+        <button type="button" class="icon" id="soundBtn" aria-pressed="true" aria-label="Music on or off" title="Music">
           <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
           <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>
         </button>
@@ -149,46 +152,72 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </header>
 
-  <main class="stage gutter"><div class="copy" id="copy" aria-live="polite"><div class="panel"><p class="label">Temple of Living Eros · Open to all</p><div class="when"><div class="day">Saturday, December 19</div></div><p class="lead">Open House, 1 to 3 PM. Ecstatic Dance, 3 to 5 PM. Come tour the new home base of TOLE in Fairview, NC.</p><div class="rsvp"><a class="btn gold" href="https://forms.gle/DGHYq2JDPSS87wN57">RSVP here</a></div></div></div></main>
+  <main id="wrap">
 
-  <div class="musichint" id="musicHint" hidden>Tap anywhere to start the music</div>
+    <section class="pg cover" id="p1">
+      <p class="kicker anim" style="--o:.2s">From the Temple of Living Eros</p>
+      <h1 class="anim" style="--o:.5s">Greetings!</h1>
+      <blockquote class="anim" style="--o:1.1s">We are a vibrant, heart-centered tribe of visionaries, healers, Tantrikas, and medicine workers, dedicated to holding space for profound personal transformation, sacred connection, and deep soul healing.</blockquote>
+      <div class="fancyonly anim" style="--o:1.8s"><button type="button" class="btn gold" data-act="next">Open the invitation</button></div>
+      <p class="hint fancyonly anim" style="--o:2.1s">Music plays when you tap. Tap the speaker, top right, to mute it.</p>
+    </section>
 
-  <nav class="transport gutter" aria-label="Story controls">
+    <section class="pg" id="p2">
+      <div class="pic"><img src="temple.jpg" width="640" height="480" alt="The new Temple of Living Eros home on its hill in Fairview, North Carolina"></div>
+      <p class="label anim" style="--o:0s">We have much to celebrate</p>
+      <ul class="cele">
+        <li class="anim" style="--o:.3s">The opening of our physical Temple</li>
+        <li class="anim" style="--o:.9s">Our recent ordination of Tantric Ministers</li>
+        <li class="anim" style="--o:1.5s">The Winter Solstice</li>
+      </ul>
+      <p class="lead say anim" style="--o:2.2s">Let’s come together for communion and deepening!</p>
+      <p class="yes anim" style="--o:2.9s">Please join us!</p>
+    </section>
+
+    <section class="pg" id="p3">
+      <p class="label anim" style="--o:0s">Open to all</p>
+      <p class="day anim" style="--o:.1s">Saturday, December 19</p>
+      <div class="slot anim" style="--o:.35s"><span class="t">1 to 3 PM</span><b>Open House</b><span class="d">Come tour the new home base of TOLE in Fairview, NC.</span></div>
+      <div class="slot anim" style="--o:.6s"><span class="t">3 to 5 PM</span><b>Ecstatic Dance</b><span class="d">If you choose to stay for the Dance, signing the PMA* is required.</span></div>
+      <p class="sub anim" style="--o:.9s">A chance to learn more about TOLE and meet community members. Feel free to invite others who resonate. Find out more at <a href="http://templeoflivingeros.org/" target="_blank" rel="noopener">templeoflivingeros.org</a>.</p>
+      <p class="anim" style="--o:1.2s"><a class="btn gold" href="https://forms.gle/DGHYq2JDPSS87wN57" target="_blank" rel="noopener">RSVP here</a> <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=TOLE%20Open%20House%20%26%20Ecstatic%20Dance&amp;dates=20261219T130000/20261219T170000&amp;ctz=America/New_York&amp;location=Temple%20of%20Living%20Eros%2C%20Fairview%2C%20NC&amp;details=Open%20to%20all.%20Open%20House%201%20to%203%20PM%2C%20Ecstatic%20Dance%203%20to%205%20PM.%20If%20you%20stay%20for%20the%20Dance%2C%20signing%20the%20PMA%20is%20required.">Add to my calendar</a></p>
+      <div class="pma anim" style="--o:1.5s">*Haven’t yet signed the TOLE Private Membership Agreement (PMA)? Bring <b>$20 cash or check</b> and be ready to sign. <a href="https://drive.google.com/file/d/1vviot-MPGzMr0HPLz9oNE_IJMD-2exEE/view?usp=sharing" target="_blank" rel="noopener">Read it here</a> before you arrive. It’s a one-time step required to attend any in-person TOLE event.</div>
+      <div class="plaintext">
+        <p><b>The details in plain text</b> (copy and paste into an email or text):</p>
+        <p>Temple of Living Eros: Open House &amp; Ecstatic Dance<br>
+        Saturday, December 19. Open to all.<br>
+        1 to 3 PM: Open House, Fairview, NC<br>
+        3 to 5 PM: Ecstatic Dance (signing the PMA is required)<br>
+        RSVP: https://forms.gle/DGHYq2JDPSS87wN57<br>
+        PMA: https://drive.google.com/file/d/1vviot-MPGzMr0HPLz9oNE_IJMD-2exEE/view?usp=sharing<br>
+        More: templeoflivingeros.org</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="musichint fx" id="musicHint" hidden>Tap anywhere to start the music</div>
+
+  <nav class="transport gutter fx" aria-label="Story controls">
     <div class="transport-inner">
-      <button class="round" id="prevBtn" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="round" id="prevBtn" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span class="count" id="count">1 / 3</span>
-      <button class="round" id="nextBtn" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="round" id="nextBtn" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </nav>
 </div>
 
-<noscript><p style="position:fixed;inset:auto 16px 16px;margin:0;color:#f8eedf">Saturday, December 19, open to all. Open House 1 to 3 PM, Ecstatic Dance 3 to 5 PM, Temple of Living Eros, Fairview, NC. RSVP: https://forms.gle/DGHYq2JDPSS87wN57</p></noscript>
-
 <script>
-window.addEventListener('error', function () {
-  var n = document.getElementById('copy');
-  if (n && !document.getElementById('errnote')) n.insertAdjacentHTML('beforeend', '<p id="errnote" class="sub" style="text-align:center">Something on this page did not load fully. The details above are complete, and the RSVP button works.</p>');
-});
 {
 'use strict';
-
-/* ---------- Settings you may want to change ---------- */
-const CONFIG = {
-  musicPath: 'music.mp3',   // copy the same music file you used for the other storybooks next to this page
-  rsvpUrl: 'https://forms.gle/DGHYq2JDPSS87wN57',
-  pmaUrl: 'https://drive.google.com/file/d/1vviot-MPGzMr0HPLz9oNE_IJMD-2exEE/view?usp=sharing',
-  siteUrl: 'http://templeoflivingeros.org/',
-  calendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('TOLE Open House & Ecstatic Dance') +
-    '&dates=20261219T130000/20261219T170000&ctz=America/New_York&location=' + encodeURIComponent('Temple of Living Eros, Fairview, NC') +
-    '&details=' + encodeURIComponent('Open to all. Open House 1 to 3 PM, Ecstatic Dance 3 to 5 PM. If you stay for the Dance, signing the PMA is required: ' + 'https://drive.google.com/file/d/1vviot-MPGzMr0HPLz9oNE_IJMD-2exEE/view?usp=sharing')
-};
-
+function isFancy() { return document.documentElement.className === 'fancy'; }
+const CONFIG = { musicPath: 'music.mp3' };   // copy the same music file you used for the other storybooks next to this page
 const CHAPTERS = [ { title: 'Greetings' }, { title: 'Much to Celebrate' }, { title: 'Join Us' } ];
 const NIGHT = { stars: .85, trees: 1, village: .6 };
-const PAGES = [
-  { kind:'cover', scene:Object.assign({}, NIGHT, { moon:1, ring:1, fire:.7, embers:.8, glow:.25, motes:.4 }) },
-  { kind:'celebrate', photo:true, scene:Object.assign({}, NIGHT, { ring:1, fire:.5, glow:.3 }) },
-  { kind:'details', scene:Object.assign({}, NIGHT, { stars:1, ring:1, home:1, fire:.9, embers:1, glow:.3, celebrate:1, motes:.6 }) }
+const SCENES = [
+  Object.assign({}, NIGHT, { moon:1, ring:1, fire:.7, embers:.8, glow:.25, motes:.4 }),
+  Object.assign({}, NIGHT, { ring:1, fire:.5, glow:.3 }),
+  Object.assign({}, NIGHT, { stars:1, ring:1, home:1, fire:.9, embers:1, glow:.3, celebrate:1, motes:.6 })
 ];
 
 const $ = s => document.querySelector(s);
@@ -476,104 +505,105 @@ function setSound(on) {
   musicHint();
 }
 function startMusicOnce() {
-  if (!soundOn || Amb.failed) return;
+  if (!soundOn || Amb.failed || !isFancy()) return;
   if (Amb.el && !Amb.el.paused) return;
   Amb.start();
 }
 
+
 /* =====================================================================
-   STORY: three pages
+   STORY: turns the plain page into a storybook, only if this browser can do it
    ===================================================================== */
-const copyEl = $('#copy'), photoEl = $('#photo');
-let idx = 0, swapTimer = null;
+const DOCEL = document.documentElement;
+const pagesEl = document.querySelectorAll('.pg');
+const photoEl = $('#photo');
+let idx = 0, okTimer = null, booted = false;
 
-function render(p) {
-  let cp = '';
-  if (p.kind === 'cover') {
-    cp = '<div class="cover"><div class="kicker anim" style="--o:.2s">From the Temple of Living Eros</div><h1 class="anim" style="--o:.5s">Greetings!</h1>' +
-      '<blockquote class="anim" style="--o:1.1s">We are a vibrant, heart-centered tribe of visionaries, healers, Tantrikas, and medicine workers, dedicated to holding space for profound personal transformation, sacred connection, and deep soul healing.</blockquote>' +
-      '<div class="cta anim" style="--o:1.8s"><button class="btn gold" data-act="next">Open the invitation</button></div>' +
-      '<p class="hint anim" style="--o:2.1s">Music plays when you tap. Tap the speaker, top right, to mute it.</p></div>';
-  } else if (p.kind === 'celebrate') {
-    cp = '<p class="label anim" style="--o:0s">We have much to celebrate</p>' +
-      '<ul class="cele"><li class="anim" style="--o:.3s">The opening of our physical Temple</li><li class="anim" style="--o:.9s">Our recent ordination of Tantric Ministers</li><li class="anim" style="--o:1.5s">The Winter Solstice</li></ul>' +
-      '<p class="lead say anim" style="--o:2.2s">Let’s come together for communion and deepening!</p>' +
-      '<p class="yes anim" style="--o:2.9s">Please join us!</p>';
-  } else {
-    cp = '<div class="when anim" style="--o:0s"><p class="label" style="margin-bottom:.2em">Open to all</p><div class="day">Saturday, December 19</div></div>' +
-      '<div class="slot anim" style="--o:.35s"><div class="t">1 to 3 PM</div><div class="w"><b>Open House</b><span>Come tour the new home base of TOLE in Fairview, NC.</span></div></div>' +
-      '<div class="slot anim" style="--o:.6s"><div class="t">3 to 5 PM</div><div class="w"><b>Ecstatic Dance</b><span>If you choose to stay for the Dance, signing the PMA* is required.</span></div></div>' +
-      '<p class="sub anim" style="--o:.9s">A chance to learn more about TOLE and meet community members. Feel free to invite others who resonate. Find out more at <a href="' + esc(CONFIG.siteUrl) + '" target="_blank" rel="noopener">templeoflivingeros.org</a>.</p>' +
-      '<div class="rsvp anim" style="--o:1.2s"><a class="btn gold" href="' + esc(CONFIG.rsvpUrl) + '" target="_blank" rel="noopener">RSVP here</a><a class="btn" href="' + esc(CONFIG.calendarUrl) + '" target="_blank" rel="noopener">Add to my calendar</a></div>' +
-      '<div class="pma anim" style="--o:1.5s">*Haven’t yet signed the TOLE Private Membership Agreement (PMA)? Bring <b>$20 cash or check</b> and be ready to sign. <a href="' + esc(CONFIG.pmaUrl) + '" target="_blank" rel="noopener">Read it here</a> before you arrive. It’s a one-time step required to attend any in-person TOLE event.</div>';
-  }
-  return '<div class="panel' + (p.kind === 'cover' ? ' soft' : '') + '">' + cp + '</div>';
-}
-
-function go(i, opts) {
-  opts = opts || {};
-  i = clamp(i, 0, PAGES.length - 1);
-  const p = PAGES[i]; idx = i;
-  setScene(p.scene, opts.instant);
-  photoEl.classList.toggle('on', !!p.photo);
-  const html = render(p);
-  const swapIn = () => { copyEl.classList.remove('leaving'); copyEl.innerHTML = html; copyEl.scrollTop = 0; };
-  clearTimeout(swapTimer);
-  if (opts.instant || !copyEl.innerHTML) swapIn();
-  else { copyEl.classList.add('leaving'); swapTimer = setTimeout(swapIn, 300); }
+function go(i, instant) {
+  i = clamp(i, 0, pagesEl.length - 1); idx = i;
+  for (let k = 0; k < pagesEl.length; k++) { pagesEl[k].classList.remove('ok'); if (k === i) pagesEl[k].classList.add('cur'); else pagesEl[k].classList.remove('cur'); }
+  clearTimeout(okTimer);
+  const here = pagesEl[i];
+  okTimer = setTimeout(function () { here.classList.add('ok'); }, 6000);   // safety net: show everything even if animation never runs
+  here.scrollTop = 0;
+  setScene(SCENES[i], instant);
+  if (i === 1) photoEl.classList.add('on'); else photoEl.classList.remove('on');
   $('#eyebrow').textContent = ['I', 'II', 'III'][i] + ' · ' + CHAPTERS[i].title;
-  $('#count').textContent = (i + 1) + ' / ' + PAGES.length;
+  $('#count').textContent = (i + 1) + ' / ' + pagesEl.length;
   $('#prevBtn').disabled = i === 0;
-  $('#nextBtn').disabled = i === PAGES.length - 1;
+  $('#nextBtn').disabled = i === pagesEl.length - 1;
   const bars = $('#bars').children;
   for (let k = 0; k < bars.length; k++) bars[k].firstChild.style.width = (k <= i ? '100%' : '0%');
   try { history.replaceState(null, '', '#p' + (i + 1)); } catch (e) {}
 }
 
-/* ---------- loop ---------- */
-let last = performance.now();
+let last = 0;
 function loop(now) {
+  if (!isFancy()) return;
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   T += dt * (RM ? .25 : 1);
   if (ready) { try { frame(dt); } catch (e) { ready = false; } }
   requestAnimationFrame(loop);
 }
 
-/* ---------- input ---------- */
+function capable() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.requestAnimationFrame && c.getContext && c.getContext('2d') && Math.imul && Element.prototype.closest &&
+      window.CSS && CSS.supports && CSS.supports('width', 'clamp(1px,2vw,3px)') && CSS.supports('color', 'var(--a)') &&
+      window.innerWidth >= 50 && window.innerHeight >= 50);
+  } catch (e) { return false; }
+}
+
+function enable() {
+  if (booted || !capable()) return;       // not capable (or window not sized yet): stay with the plain page
+  booted = true;
+  try {
+    DOCEL.className = 'fancy';
+    $('#bars').innerHTML = '<div class="bar"><i></i></div><div class="bar"><i></i></div><div class="bar"><i></i></div>';
+    const m = /^#p(\d+)$/.exec(location.hash || '');
+    go(m ? +m[1] - 1 : 0, true);
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(function (t) { last = t; requestAnimationFrame(loop); });
+  } catch (e) { DOCEL.className = ''; booted = false; }
+}
+// any uncaught error after switching on: fall back to the plain page, which always works
+window.addEventListener('error', function () { if (booted) { DOCEL.className = ''; Amb.stop(); } });
+
+/* ---------- input (only does anything in fancy mode) ---------- */
 const app = $('#app');
 let down = null, swiped = false;
-app.addEventListener('pointerdown', e => { if (!e.target.closest('#soundBtn')) startMusicOnce(); down = { x: e.clientX, y: e.clientY }; swiped = false; }, { passive: true });
-app.addEventListener('pointerup', e => {
-  if (!down) return;
+app.addEventListener('pointerdown', function (e) { if (!isFancy()) return; if (!e.target.closest('#soundBtn')) startMusicOnce(); down = { x: e.clientX, y: e.clientY }; swiped = false; });
+app.addEventListener('pointerup', function (e) {
+  if (!isFancy() || !down) return;
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; go(idx + (dx < 0 ? 1 : -1)); }
   down = null;
-}, { passive: true });
-app.addEventListener('click', e => {
+});
+app.addEventListener('click', function (e) {
+  if (!isFancy()) return;
   if (swiped) { swiped = false; return; }
   const t = e.target;
   if (t.closest('[data-act="next"]')) { go(idx + 1); return; }
-  if (t.closest('button, a, .top, .transport, .panel')) return;
+  if (t.closest('button, a, .top, .transport, .pg')) return;
   go(idx + (e.clientX / window.innerWidth < .3 ? -1 : 1));
 });
-$('#prevBtn').addEventListener('click', () => go(idx - 1));
-$('#nextBtn').addEventListener('click', () => go(idx + 1));
-$('#soundBtn').addEventListener('click', () => setSound(!soundOn));
-document.addEventListener('keydown', e => {
+$('#prevBtn').addEventListener('click', function () { go(idx - 1); });
+$('#nextBtn').addEventListener('click', function () { go(idx + 1); });
+$('#soundBtn').addEventListener('click', function () { setSound(!soundOn); });
+document.addEventListener('keydown', function (e) {
+  if (!isFancy()) return;
   startMusicOnce();
   if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
   if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); }
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Amb.on) { Amb.stop(); Amb.resumeLater = true; } } else if (Amb.resumeLater) { Amb.resumeLater = false; Amb.start(); } });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { if (Amb.on) { Amb.stop(); Amb.resumeLater = true; } } else if (Amb.resumeLater) { Amb.resumeLater = false; Amb.start(); } });
 
-/* ---------- boot ---------- */
-$('#bars').innerHTML = PAGES.map(() => '<div class="bar"><i></i></div>').join('');
-const m = /^#p(\d+)$/.exec(location.hash || '');
-go(m ? clamp(+m[1] - 1, 0, PAGES.length - 1) : 0, { instant: true });
-window.addEventListener('resize', resize);
-try { resize(); } catch (e) { ready = false; }
-requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
+enable();
+window.addEventListener('load', enable);     // try again if the window had no size the first time
+window.addEventListener('resize', enable);
 }
 </script>
 </body>

@@ -35,12 +35,12 @@ body{background:var(--night);color:var(--ivory);font-family:var(--body);overflow
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
-.app{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
-#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-#photo{position:absolute;inset:0;background:#0d1233;opacity:0;transition:opacity 1s ease;pointer-events:none;overflow:hidden}
+.app{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#scene{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
+#photo{position:absolute;top:0;left:0;right:0;bottom:0;background:#0d1233;opacity:0;transition:opacity 1s ease;pointer-events:none;overflow:hidden}
 #photo.on{opacity:1}
 #photo .pimg{position:absolute;left:0;right:0;top:0;height:64%;background:url("temple.jpg") 52% 54%/cover no-repeat;transform-origin:50% 30%;animation:drift 26s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
-#photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,18,51,.55) 0%,rgba(13,18,51,0) 22%)}
+#photo::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(13,18,51,.55) 0%,rgba(13,18,51,0) 22%)}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
 .scrim{position:absolute;left:0;right:0;bottom:0;height:56%;pointer-events:none;background:linear-gradient(to bottom,rgba(13,18,51,0) 0%,rgba(11,14,42,.7) 34%,rgba(8,10,30,.93) 100%)}
 .gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </header>
 
-  <main class="stage gutter"><div class="copy" id="copy" aria-live="polite"></div></main>
+  <main class="stage gutter"><div class="copy" id="copy" aria-live="polite"><div class="panel"><p class="label">Temple of Living Eros · Open to all</p><div class="when"><div class="day">Saturday, December 19</div></div><p class="lead">Open House, 1 to 3 PM. Ecstatic Dance, 3 to 5 PM. Come tour the new home base of TOLE in Fairview, NC.</p><div class="rsvp"><a class="btn gold" href="https://forms.gle/DGHYq2JDPSS87wN57">RSVP here</a></div></div></div></main>
 
   <div class="musichint" id="musicHint" hidden>Tap anywhere to start the music</div>
 
@@ -165,6 +165,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <noscript><p style="position:fixed;inset:auto 16px 16px;margin:0;color:#f8eedf">Saturday, December 19, open to all. Open House 1 to 3 PM, Ecstatic Dance 3 to 5 PM, Temple of Living Eros, Fairview, NC. RSVP: https://forms.gle/DGHYq2JDPSS87wN57</p></noscript>
 
 <script>
+window.addEventListener('error', function () {
+  var n = document.getElementById('copy');
+  if (n && !document.getElementById('errnote')) n.insertAdjacentHTML('beforeend', '<p id="errnote" class="sub" style="text-align:center">Something on this page did not load fully. The details above are complete, and the RSVP button works.</p>');
+});
 {
 'use strict';
 
@@ -208,7 +212,7 @@ const cur = {}, tgt = {};
 KEYS.forEach(k => { cur[k] = 0; tgt[k] = 0; });
 function setScene(o, instant) { KEYS.forEach(k => { tgt[k] = (o && o[k] != null) ? o[k] : 0; if (instant) cur[k] = tgt[k]; }); }
 
-let W = 0, H = 0, DPR = 1, L = {}, T = 0;
+let W = 0, H = 0, DPR = 1, L = {}, T = 0, ready = false;
 const C = {
   ink: hex('#0b0d2a'), lit: hex('#6a3a2c'), gold: hex('#e0954e'), goldHi: hex('#f6c27a'), ivory: hex('#f8eedf'),
   skyTop: hex('#060a24'), skyMid: hex('#141a45'), skyLow: hex('#2e2d68'), treeBack: '#12153d'
@@ -218,9 +222,12 @@ const NRING = 14;
 function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = cvs.clientWidth; H = cvs.clientHeight;
+  ready = false;
+  if (W < 50 || H < 50) { setTimeout(resize, 150); return; }   // window not sized yet: try again shortly
   cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   layout();
+  ready = true;
 }
 
 function layout() {
@@ -235,9 +242,9 @@ function layout() {
   L.back = [];
   let x = -14;
   while (x < W + 14) {
-    const h = H * (.03 + r() * .045), w = h * (.5 + r() * .35);
+    const h = Math.max(6, H * (.03 + r() * .045)), w = Math.max(4, h * (.5 + r() * .35));
     L.back.push({ x, y: hy + 1 + r() * 2.5, h, w, type: r() < .55 ? 0 : 1, d: r() * .55, ph: r() * 6.28 });
-    x += w * .5 + r() * w * .45;
+    x += Math.max(3, w * .5 + r() * w * .45);
   }
   L.huts = [];
   [-.42, -.33, -.25, .24, .33, .43].forEach(u => L.huts.push({ x: fx + u * W * (portrait ? 1 : .7), s: .8 + r() * .5, ph: r() * 6 }));
@@ -528,7 +535,7 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   T += dt * (RM ? .25 : 1);
-  frame(dt);
+  if (ready) { try { frame(dt); } catch (e) { ready = false; } }
   requestAnimationFrame(loop);
 }
 
@@ -562,10 +569,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 
 /* ---------- boot ---------- */
 $('#bars').innerHTML = PAGES.map(() => '<div class="bar"><i></i></div>').join('');
-window.addEventListener('resize', resize);
-resize();
 const m = /^#p(\d+)$/.exec(location.hash || '');
 go(m ? clamp(+m[1] - 1, 0, PAGES.length - 1) : 0, { instant: true });
+window.addEventListener('resize', resize);
+try { resize(); } catch (e) { ready = false; }
 requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
 }
 </script>
